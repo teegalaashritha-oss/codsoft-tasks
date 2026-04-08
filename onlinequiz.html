@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Hot Dark Quiz</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    background: linear-gradient(135deg, #131212, #8871a1, #81738e, #876875);
+    color: rgb(151, 112, 112);
+    text-align: center;
+}
+
+/* Side images */
+.left-img, .right-img {
+    position: fixed;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 120px;
+}
+
+.left-img { left: 10px; }
+.right-img { right: 10px; }
+
+.quiz-box {
+    margin-top: 80px;
+    background: rgba(42, 31, 31, 0.7);
+    padding: 20px;
+    width: 400px;
+    margin-left: auto;
+    margin-right: auto;
+    border-radius: 15px;
+    box-shadow: 0 0 20px #be899e;
+}
+
+button {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    background: #222;
+    color: rgb(178, 116, 116);
+}
+
+button:hover {
+    background: #c0adb4;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Side images -->
+<img class="left-img" src="https://cdn-icons-png.flaticon.com/512/1055/1055687.png">
+<img class="right-img" src="https://cdn-icons-png.flaticon.com/512/1055/1055672.png">
+
+<h2>🔥 Coding Quiz 🔥</h2>
+
+<div class="quiz-box">
+    <h3 id="question"></h3>
+    <div id="answers"></div>
+    <button onclick="nextQuestion()">Next ➡️</button>
+    <h3 id="score"></h3>
+</div>
+
+<script>
+const quiz = [
+    {
+        question: "HTML stands for?",
+        answers: [
+            "Hyper Text Markup Language",   // correct
+            "High Text Machine Language",
+            "Hyper Tool Multi Language",
+            "Home Tool Markup Language",
+        ],
+        correct: 0
+    },
+    {
+        question: "CSS is used for?",
+        answers: [
+            "Making database",
+            "language",
+            "Styling web pages",  // correct
+            "Building hardware"
+        ],
+        correct: 0
+    },
+    {
+        question: "JavaScript is?",
+        answers: [
+            "Database software",
+            "Programming language for web", // correct
+            "Operating system",
+            "Hardware device"
+        ],
+        correct: 0
+    }
+];
+
+let current = 0;
+let score = 0;
+let answered = false;
+
+function loadQuestion() {
+    answered = false;
+    const q = quiz[current];
+    document.getElementById("question").innerText = q.question;
+
+    const ansDiv = document.getElementById("answers");
+    ansDiv.innerHTML = "";
+
+    q.answers.forEach((ans, i) => {
+        const btn = document.createElement("button");
+        btn.innerText = ans;
+
+        btn.onclick = () => {
+            if (!answered) {
+                answered = true;
+                if (i === q.correct) {
+                    score++;
+                    btn.style.background = "green";
+                } else {
+                    btn.style.background = "red";
+                }
+            }
+        };
+
+        ansDiv.appendChild(btn);
+    });
+}
+
+function nextQuestion() {
+    current++;
+    if (current < quiz.length) {
+        loadQuestion();
+    } else {
+        document.querySelector(".quiz-box").innerHTML = `
+            <h2>🔥 Finished 🔥</h2>
+            <h3>Your Score: ${score}/${quiz.length}</h3>
+            <img src="https://media.giphy.com/media/3oriO0OEd9QIDdllqo/giphy.gif" width="150">
+        `;
+    }
+}
+
+loadQuestion();
+</script>
+
+</body>
+</html>
